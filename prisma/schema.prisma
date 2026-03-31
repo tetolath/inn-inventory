@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  color     String   @default("#6b7280")
+  items     Item[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Item {
+  id           Int             @id @default(autoincrement())
+  name         String
+  description  String?
+  category     Category?       @relation(fields: [categoryId], references: [id])
+  categoryId   Int?
+  unit         String          @default("個")
+  currentStock Int             @default(0)
+  minStock     Int             @default(0)
+  tags         Tag[]
+  movements    StockMovement[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model Tag {
+  id     Int    @id @default(autoincrement())
+  name   String
+  item   Item   @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemId Int
+}
+
+model StockMovement {
+  id        Int      @id @default(autoincrement())
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemId    Int
+  type      String
+  quantity  Int
+  note      String?
+  createdAt DateTime @default(now())
+}
