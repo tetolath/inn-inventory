@@ -31,7 +31,7 @@ export default async function EditItemPage({
           unit: item.unit,
           currentStock: item.currentStock,
           minStock: item.minStock,
-          tags: item.tags.map((t) => t.name),
+          tags: item.tags.map((t: { name: string }) => t.name),
         }}
       />
     </div>
